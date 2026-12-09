@@ -8,6 +8,11 @@ on:
     - cron: "30,45 8 * * 1-5"
     - cron: "0,15,30,45 9,10,11 * * 1-5"
   workflow_dispatch:           # botão "Run workflow" / disparo pelo PC (gh workflow run)
+    inputs:
+      forcar:
+        description: 'Recalcular mesmo se já houver o resultado de hoje'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -33,7 +38,7 @@ jobs:
         run: |
           hoje=$(date '+%Y-%m-%d')
           if [ "${{ github.event_name }}" = "push" ]; then echo "pular=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if grep -q "\"data\": \"$hoje\"" dados.json && grep -q '"avisos": \[\]' dados.json; then
+          if [ "${{ inputs.forcar }}" != "true" ] && grep -q "\"data\": \"$hoje\"" dados.json && grep -q '"avisos": \[\]' dados.json; then
             echo "pular=true" >> "$GITHUB_OUTPUT"; echo "Termômetro de $hoje já calculado."
           else
             echo "pular=false" >> "$GITHUB_OUTPUT"
