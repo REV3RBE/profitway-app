@@ -1,0 +1,77 @@
+name: Termômetro do dia
+
+on:
+  schedule:
+    # O termômetro fica fixo depois do fechamento da Ásia (~5h em Brasília).
+    # O cron do GitHub atrasa ou falha, então há várias tentativas de 5h30 a 8h45 (UTC-3), seg a sex.
+    # A primeira que rodar calcula; as outras pulam (ver "Conferir se já calculou hoje").
+    - cron: "30,45 8 * * 1-5"
+    - cron: "0,15,30,45 9,10,11 * * 1-5"
+  workflow_dispatch:           # botão "Run workflow" / disparo pelo PC (gh workflow run)
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  calcular:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir se já calculou hoje
+        id: hoje
+        run: |
+          hoje=$(date '+%Y-%m-%d')
+          if [ "${{ github.event_name }}" = "push" ]; then echo "pular=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if grep -q "\"data\": \"$hoje\"" dados.json && grep -q '"avisos": \[\]' dados.json; then
+            echo "pular=true" >> "$GITHUB_OUTPUT"; echo "Termômetro de $hoje já calculado."
+          else
+            echo "pular=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.hoje.outputs.pular != 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Calcular
+        if: steps.hoje.outputs.pular != 'true'
+        run: |
+          pip install -q -r requirements.txt
+          python calcular.py dados.json
+          cat dados.json
+
+      - name: Guardar no repositório
+        if: steps.hoje.outputs.pular != 'true'
+        run: |
+          git config user.name "termometro-profitway"
+          git config user.email "termometro-profitway@users.noreply.github.com"
+          git add dados.json
+          git diff --cached --quiet || git commit -m "Termômetro $(date '+%d/%m/%Y %H:%M')"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  publicar:
+    needs: calcular
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

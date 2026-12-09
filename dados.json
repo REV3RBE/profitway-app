@@ -1,0 +1,65 @@
+{
+ "data": "2026-12-09",
+ "total": 1,
+ "sinais": [
+  {
+   "nome": "S&P futuro (ES)",
+   "sub": "fech. ontem",
+   "ref": "08/12 vs 07/12",
+   "var": 0.004183232497839251,
+   "voto": 1,
+   "ok": true
+  },
+  {
+   "nome": "S&P 500",
+   "sub": "fech. ontem",
+   "ref": "08/12 vs 07/12",
+   "var": 0.004782256501963733,
+   "voto": 1,
+   "ok": true
+  },
+  {
+   "nome": "VIX",
+   "sub": "cair = +1",
+   "ref": "08/12 vs 07/12",
+   "var": -0.06147894630715245,
+   "voto": 1,
+   "ok": true
+  },
+  {
+   "nome": "EWZ",
+   "sub": "Brasil em NY",
+   "ref": "08/12 vs 07/12",
+   "var": -0.010641725935838675,
+   "voto": -1,
+   "ok": true
+  },
+  {
+   "nome": "VALE ADR",
+   "sub": "Vale em NY",
+   "ref": "08/12 vs 07/12",
+   "var": -0.0009784959511300872,
+   "voto": -1,
+   "ok": true
+  },
+  {
+   "nome": "Minério Dalian",
+   "sub": "fech. hoje",
+   "ref": "09/12 vs 08/12",
+   "var": 0.012441679626749691,
+   "voto": 1,
+   "ok": true
+  },
+  {
+   "nome": "Hang Seng",
+   "sub": "fech. hoje",
+   "ref": "09/12 vs 08/12",
+   "var": -0.004854844404484138,
+   "voto": -1,
+   "ok": true
+  }
+ ],
+ "avisos": [],
+ "calculado": "11:46",
+ "calculadoEm": "2026-12-09T11:46:49-03:00"
+}
