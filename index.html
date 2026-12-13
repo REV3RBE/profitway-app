@@ -4,9 +4,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ProfitWay"><meta name="application-name" content="ProfitWay">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#050505">
-<link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><link rel="icon" href="icones/favicon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=2"><link rel="icon" href="icones/favicon.png?v=2"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
 <style>
 :root{--bg:#050505;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--muted:#9a9a9c;--dim:#6a6a6c;--green:#4ade80;--red:#ff6b6b;--amber:#e8c547;--c:#9a9a9c;--crgb:154,154,156;
 --display:"Inter Tight","Inter",-apple-system,system-ui,sans-serif;--body:"Inter",-apple-system,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.22,1,.36,1)}
@@ -48,52 +49,43 @@ body{min-height:100dvh;overflow-x:hidden;-webkit-user-select:none;user-select:no
 .smeta{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim)}
 .smeta img{height:12px;opacity:.6}
 
-/* app */
-.app{position:relative;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;overflow:hidden}
-.amb{position:absolute;left:50%;top:300px;width:620px;height:620px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(var(--crgb),.22),rgba(var(--crgb),.05) 55%,transparent 78%);transition:background 1s;animation:breath 6s ease-in-out infinite;pointer-events:none}
-.gridb{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse 80% 40% at 50% 28%,#000,transparent 75%);pointer-events:none}
-.app > *:not(.amb):not(.gridb){position:relative}
-.top{display:flex;align-items:center;justify-content:space-between;height:40px}
-.marca{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:500;font-size:16px;letter-spacing:-.01em}
-.marca svg{height:16px;width:22px}
-.rf{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.03)}
-.rf:active{background:rgba(255,255,255,.1)}
-.hero{display:flex;flex-direction:column;align-items:center;margin-top:18px}
-.dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
-.big{font-family:var(--display);font-weight:500;font-size:132px;line-height:.9;letter-spacing:-.06em;margin-top:14px;background:linear-gradient(180deg,#fff 0%,#e6e6e6 35%,#9b9b9b 80%,#7a7a7a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;min-height:118px}
-.sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--dim);margin-top:4px}
-.sent{margin-top:22px;width:100%;border-radius:20px;padding:22px 10px 20px;text-align:center;border:1px solid rgba(var(--crgb),.55);background:linear-gradient(180deg,rgba(var(--crgb),.16),rgba(var(--crgb),.04));box-shadow:0 0 50px rgba(var(--crgb),.18),inset 0 1px 0 rgba(255,255,255,.08);transition:all .8s var(--ease)}
-.sent .w{font-family:var(--display);font-weight:600;font-size:56px;letter-spacing:-.03em;line-height:1;color:var(--c);text-shadow:0 0 30px rgba(var(--crgb),.55)}
-.sent .f{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--c);opacity:.85;margin-top:10px;text-transform:uppercase}
-.forca{display:flex;gap:6px;justify-content:center;margin-top:12px}
-.forca i{width:34px;height:5px;border-radius:3px;background:rgba(255,255,255,.1)}
-.forca i.on{background:var(--c);box-shadow:0 0 10px rgba(var(--crgb),.8)}
-body.neutro .sent{border-color:var(--line2);background:rgba(255,255,255,.035);box-shadow:none}
-body.neutro .sent .w{font-size:38px;color:#cfcfd1;text-shadow:none;padding:8px 0}
-body.neutro .sent .f{color:var(--muted)}
-.sig{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);padding:10px 14px 4px}
-.sig .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim);padding-bottom:6px}
-.lin{display:grid;grid-template-columns:1fr auto 40px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
-.lin .nm b{font-weight:500;color:#fff}.lin .nm span{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px}
-.lin .v{font-family:var(--mono);font-size:12.5px;text-align:right;color:#d9d9db}
-.pl{justify-self:end;font-family:var(--mono);font-size:11px;font-weight:500;width:34px;text-align:center;padding:3px 0;border-radius:999px}
-.pp{color:var(--green);background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35)}
-.pm{color:var(--red);background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.35)}
-.pz{color:var(--amber);background:rgba(232,197,71,.08);border:1px solid rgba(232,197,71,.35)}
-.rod{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:0 2px}
-.rod i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
-.rod .m{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
-.rod.aviso{color:var(--amber)}.rod.aviso i{background:var(--amber);box-shadow:0 0 8px var(--amber);animation:pis 1.2s ease-in-out infinite}
-.rod.carregando i{background:#fff;box-shadow:0 0 8px #fff;animation:pis .8s ease-in-out infinite}
-@keyframes pis{50%{opacity:.3}}
-.leg{margin-top:12px;font-size:11px;line-height:1.5;color:var(--dim);text-align:center;padding:0 10px}
-.an{opacity:0;transform:translateY(22px);filter:blur(6px)}
-body.go .an{animation:sobe 1s var(--ease) var(--d) forwards}
-body.go .sent.an{animation:sobe 1s var(--ease) var(--d) forwards,bate 1.4s ease calc(var(--d) + 900ms)}
-@keyframes bate{30%{box-shadow:0 0 0 4px rgba(var(--crgb),.25),0 0 80px rgba(var(--crgb),.45)}}
-.lin.e{opacity:0;transform:translateY(10px);filter:blur(4px);animation:sobe .8s var(--ease) var(--d) forwards}
-.lin.e .pl{animation:pop .4s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + 350ms) both}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
+/* app: cartões em painel.css; aqui só o encaixe no celular */
+.app{position:relative;min-height:100dvh;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:12px}
+.gridb{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 90% 35% at 50% 22%,#000,transparent 75%);mask-image:radial-gradient(ellipse 90% 35% at 50% 22%,#000,transparent 75%);pointer-events:none}
+.top{display:flex;align-items:center;height:40px;padding:0 4px;position:relative;white-space:nowrap;font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:-.01em}
+.top svg{height:17px;width:23px;margin-right:9px;flex:none}
+.top span{color:var(--dim);font-weight:400;margin-left:7px;overflow:hidden;text-overflow:ellipsis}
+.card{padding:18px 16px}
+.hero .spot{top:36%}
+.dt{font-size:16px}
+.big{font-size:148px;margin:16px 0 8px}
+.lbl{font-size:22px}.lbl small{font-size:13.5px}
+.esc{margin:22px 0 22px}
+.esc .tr{gap:3px}.esc .tr i{height:11px}
+.esc .nums{font-size:10px;letter-spacing:-.04em}
+.esc .zn{font-size:9.5px;letter-spacing:.04em}
+.tl{margin:12px -8px 0}
+.tl b{font-size:11.5px}.tl span{font-size:10.5px;letter-spacing:-.01em}
+.ents{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ent{padding:14px}
+.ent .h{font-size:10px;letter-spacing:.06em;white-space:nowrap}
+.ent .d{font-size:13px}
+.row{grid-template-columns:1fr auto 46px;column-gap:10px;padding:10px 0;font-size:15px}
+.row .nm{grid-column:1;grid-row:1/3}.row .nm span{font-size:12px;margin-top:2px}
+.row .v{grid-column:2;grid-row:1;font-size:14px}
+.row .q{grid-column:2;grid-row:2;font-size:10.5px;color:var(--dim);text-align:right;margin-top:2px}
+.row .pill{grid-column:3;grid-row:1/3}
+.cta{padding:14px 16px;gap:14px}
+.cta .tx{font-size:14px}
+.btn{min-height:44px;font-size:15px;padding:0 16px}
+.st{display:grid;grid-template-columns:auto auto 1fr auto;gap:3px 10px;padding:12px 12px 12px 16px}
+.st .sep{display:none}
+.st .dot{grid-area:1/1}
+.st .tt{grid-area:1/2/2/4;font-size:14px;color:#d9d9db}
+.st .hr,.st .px{font-size:12px;color:var(--dim)}
+.st .hr{grid-area:2/2}.st .px{grid-area:2/3}.st .hr[hidden] ~ .px{grid-area:2/2/3/4}
+.st .rf{grid-area:1/4/3/5;min-height:44px;font-size:14px;padding:0 14px}
+@media (max-width:359px){.top span{display:none}.big{font-size:128px}.esc .nums{font-size:9px}.tl span{font-size:8.8px}.ent{padding:12px}.ent .h{font-size:9px;letter-spacing:0}}
 </style></head><body><div class="grain"></div>
 
 <div id="splash"><div class="sgrid"></div><div class="sglow"></div>
@@ -102,55 +94,21 @@ body.go .sent.an{animation:sobe 1s var(--ease) var(--d) forwards,bate 1.4s ease 
   <div class="stitle"><span class="w2"><span style="--i:0">Termômetro</span></span> <span class="w2"><span style="--i:1">Global</span></span></div>
   <div class="ssub">OPERACIONAL GAMA</div>
  </div>
- <div class="sfoot"><div class="sline"><span id="stxt">Iniciando…</span><span class="pc" id="spc">0%</span></div><div class="sbar"><i id="sfill"></i></div><div class="smeta"><span>v1.0</span><img src="logo.png" alt=""></div></div>
+ <div class="sfoot"><div class="sline"><span id="stxt">Iniciando…</span><span class="pc" id="spc">0%</span></div><div class="sbar"><i id="sfill"></i></div><div class="smeta"><span>v1.1</span><img src="logo.png" alt=""></div></div>
 </div>
 
-<div class="app"><div class="amb"></div><div class="gridb"></div>
- <div class="top an" style="--d:0ms">
-  <div class="marca"><svg viewBox="10 19 133 100"><defs><linearGradient id="g1" x1="0" y1="25" x2="0" y2="113" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient></defs><g fill="url(#g1)"><polygon points="23,25 75,25 86,34 29,113 26,112 16,75 39,35"/><polygon points="88,25 128,25 137,34 117,62 70,79 68,77 97,35"/></g></svg>ProfitWay</div>
-  <div class="rf" id="rf">↻ ATUALIZAR</div>
- </div>
- <div class="hero">
-  <div class="dt an" style="--d:60ms" id="dt">—</div>
-  <div class="big an" style="--d:140ms" id="num">0</div>
-  <div class="sub an" style="--d:220ms">TERMÔMETRO GLOBAL</div>
-  <div class="sent an" style="--d:320ms"><div class="w" id="w">—</div><div class="f" id="f"></div><div class="forca" id="fz"><i></i><i></i><i></i></div></div>
- </div>
- <div class="sig an" style="--d:460ms"><div class="hd"><span>7 SINAIS EXTERNOS</span><span id="cont"></span></div><div id="linhas"></div></div>
- <div class="rod an" style="--d:560ms" id="rod"><i></i><span id="stt">—</span><span class="m" id="hora"></span></div>
- <div class="leg an" style="--d:620ms">Compra ≥ +3 · Venda ≤ −3 · Forte em ±5</div>
+<div class="app"><div class="gridb"></div>
+ <div class="top an" style="--d:0ms"><svg viewBox="10 19 133 100"><defs><linearGradient id="g1" x1="0" y1="25" x2="0" y2="113" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient></defs><g fill="url(#g1)"><polygon points="23,25 75,25 86,34 29,113 26,112 16,75 39,35"/><polygon points="88,25 128,25 137,34 117,62 70,79 68,77 97,35"/></g></svg>Termômetro Global<span>· OPERACIONAL GAMA</span></div>
+ <div class="card hero an" style="--d:60ms" id="hero"></div>
+ <div class="ents an" style="--d:200ms" id="ents"></div>
+ <div class="card an" style="--d:320ms" id="sinais"></div>
+ <div class="cta an" style="--d:440ms" id="cta"></div>
+ <div class="st an" style="--d:520ms" id="st"></div>
 </div>
 
+<script src="painel.js"></script>
 <script>
-const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-const $=id=>document.getElementById(id);
-function hojeBR(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return {iso:`${g('year')}-${g('month')}-${g('day')}`,fds:['Sat','Sun'].includes(g('weekday'))}}
-function fmtPct(x){return (x>0?'+':'−')+Math.abs(x*100).toFixed(2).replace('.',',')+'%'}
-function cor(T,modo){const R=document.documentElement.style;const neutro=modo!=='ok'||Math.abs(T)<3;document.body.classList.toggle('neutro',neutro);
- const w=$('w'),f=$('f'),fz=[...document.querySelectorAll('#fz i')];
- if(modo==='ok'&&T>=3){R.setProperty('--c','#4ade80');R.setProperty('--crgb','74,222,128');w.textContent='COMPRA'}
- else if(modo==='ok'&&T<=-3){R.setProperty('--c','#ff6b6b');R.setProperty('--crgb','255,107,107');w.textContent='VENDA'}
- else{R.setProperty('--c','#9a9a9c');R.setProperty('--crgb','154,154,156');w.textContent=modo==='fds'?'SEM PREGÃO':modo==='espera'?'AGUARDANDO':'SEM SINAL'}
- const a=Math.abs(T);f.textContent=modo==='fds'?'Hoje é fim de semana':modo==='espera'?'Cálculo de hoje ainda não saiu':a>=5?'Sentimento forte':a>=3?'Sentimento moderado':'Fique de fora nas 9h';
- const nv=modo!=='ok'?0:a>=5?3:a>=3?2:0;fz.forEach((e,k)=>e.classList.toggle('on',k<nv));$('fz').style.display=nv?'flex':'none'}
-function linhas(sinais,animar){let h='',up=0,dn=0;
- sinais.forEach((s,k)=>{if(s.voto>0)up++;else if(s.voto<0)dn++;
-  const pl=!s.ok?'<div class="pl pz">?</div>':`<div class="pl ${s.voto>0?'pp':'pm'}">${s.voto>0?'+1':'−1'}</div>`;
-  h+=`<div class="lin${animar?' e':''}" style="--d:${700+k*80}ms"><div class="nm"><b>${s.nome}</b><span>${s.ref} · ${s.sub}</span></div><div class="v">${s.var==null?'—':fmtPct(s.var)}</div>${pl}</div>`});
- $('linhas').innerHTML=h||'<div class="lin"><div class="nm"><span>Sem dados para mostrar.</span></div></div>';$('cont').textContent=sinais.length?`${up} ALTA · ${dn} BAIXA`:''}
-function contar(T){const n=$('num'),t0=performance.now(),dur=900;(function f(t){let q=Math.min(1,(t-t0)/dur);q=1-Math.pow(1-q,3);const v=Math.round(T*q);n.textContent=(v>0?'+':v<0?'−':'')+Math.abs(v);if(q<1)requestAnimationFrame(f)})(t0)}
-function rodape(cls,txt,hora){const r=$('rod');r.className='rod an'+(cls?' '+cls:'');if(document.body.classList.contains('go'))r.style.opacity=1;$('stt').textContent=txt;$('hora').textContent=hora||''}
-function mostrar(d,animar){const H=hojeBR();const dtx=new Date((d&&d.data?d.data:H.iso)+'T12:00:00');
- let modo='ok';if(H.fds)modo='fds';else if(!d||d.data!==H.iso)modo='espera';
- const dd=modo==='espera'?new Date(H.iso+'T12:00:00'):dtx;$('dt').textContent=`${DIAS[dd.getDay()]} · ${dd.toLocaleDateString('pt-BR')}`;
- cor(modo==='ok'?d.total:0,modo);linhas(modo==='ok'?d.sinais:[],animar);
- const T=modo==='ok'?d.total:null;
- if(T===null)$('num').textContent='—';else if(animar){$('num').textContent='0';setTimeout(()=>contar(T),450)}else $('num').textContent=(T>0?'+':T<0?'−':'')+Math.abs(T);
- if(modo==='fds')rodape('','Próximo cálculo: segunda, antes das 8h50');
- else if(modo==='espera')rodape('aviso','Aguardando o cálculo de hoje (sai até 8h50)');
- else if(d.avisos&&d.avisos.length)rodape('aviso',d.avisos[0]);
- else rodape('','Dados de hoje OK',d.calculado?'calc. '+d.calculado:'');
- document.body.classList.add('go')}
+montar();
 async function buscar(){const r=await fetch('dados.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
 async function abrir(){const sp=$('splash');void sp.offsetWidth;setTimeout(()=>sp.classList.add('in'),30);
@@ -159,9 +117,9 @@ async function abrir(){const sp=$('splash');void sp.offsetWidth;setTimeout(()=>s
  for(let i=0;i<passos.length;i++){const p=Math.round((i+1)/(passos.length+1)*100);$('stxt').textContent=passos[i]+'…';$('sfill').style.width=p+'%';$('spc').textContent=p+'%';await espera(180)}
  const d=await pDados;$('stxt').textContent='Calculando o termômetro…';$('sfill').style.width='100%';$('spc').textContent='100%';await espera(450);
  sp.classList.add('out');setTimeout(()=>sp.remove(),600);
- if(d)mostrar(d,true);else{mostrar(null,true);rodape('aviso','Sem conexão. Toque em Atualizar.')}}
+ if(d)mostrar(d,true);else{mostrar(null,true);estado('aviso','Sem conexão. Toque em Atualizar.')}}
 let ocupado=false;
-async function atualizar(){if(ocupado)return;ocupado=true;rodape('carregando','Atualizando…');try{mostrar(await buscar(),false)}catch(e){rodape('aviso','Sem conexão. Tente de novo.')}ocupado=false}
+async function atualizar(){if(ocupado)return;ocupado=true;estado('carregando','Atualizando…');try{mostrar(await buscar(),false)}catch(e){estado('aviso','Sem conexão. Tente de novo.')}ocupado=false}
 $('rf').addEventListener('click',atualizar);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.body.classList.contains('go'))atualizar()});
 abrir();
