@@ -1,28 +1,28 @@
 {
- "data": "2026-12-15",
- "total": -5,
+ "data": "2026-12-16",
+ "total": -4,
  "sinais": [
   {
    "nome": "S&P futuro (ES)",
    "sub": "fech. ontem",
-   "ref": "14/12 vs 11/12",
-   "var": -0.010893015030946085,
-   "voto": -1,
+   "ref": "15/12 vs 14/12",
+   "var": 0.0016090392248007124,
+   "voto": 1,
    "ok": true
   },
   {
    "nome": "S&P 500",
    "sub": "fech. ontem",
-   "ref": "14/12 vs 11/12",
-   "var": -0.011546544259772085,
+   "ref": "15/12 vs 14/12",
+   "var": -0.013045897701549625,
    "voto": -1,
    "ok": true
   },
   {
    "nome": "VIX",
    "sub": "cair = +1",
-   "ref": "14/12 vs 11/12",
-   "var": 0.05849464990759401,
+   "ref": "15/12 vs 14/12",
+   "var": 0.03210073094619981,
    "voto": -1,
    "ok": true
   },
@@ -44,22 +44,24 @@
   },
   {
    "nome": "Minério Dalian",
-   "sub": "fech. hoje",
-   "ref": "15/12 vs 14/12",
-   "var": 0.0056542810985460434,
-   "voto": 1,
-   "ok": true
+   "sub": "sem dado de hoje",
+   "ref": "—",
+   "var": null,
+   "voto": 0,
+   "ok": false
   },
   {
    "nome": "Hang Seng",
    "sub": "fech. hoje",
-   "ref": "15/12 vs 14/12",
-   "var": -0.009224716120702414,
+   "ref": "16/12 vs 14/12",
+   "var": -0.017998503258609078,
    "voto": -1,
    "ok": true
   }
  ],
- "avisos": [],
- "calculado": "08:15",
- "calculadoEm": "2026-12-15T08:15:25-03:00"
+ "avisos": [
+  "Minério Dalian: sem dado de hoje. Só vale 0 se a bolsa estiver em feriado."
+ ],
+ "calculado": "00:51",
+ "calculadoEm": "2026-12-16T00:51:02-03:00"
 }
