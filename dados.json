@@ -1,13 +1,13 @@
 {
- "data": "2026-12-22",
- "total": 7,
+ "data": "2026-12-23",
+ "total": 5,
  "sinais": [
   {
    "nome": "S&P futuro (ES)",
    "sub": "fech. ontem",
-   "ref": "21/12 vs 18/12",
-   "var": 0.027676823170501796,
-   "voto": 1,
+   "ref": "22/12 vs 21/12",
+   "var": -0.004214572305202502,
+   "voto": -1,
    "ok": true
   },
   {
@@ -45,21 +45,21 @@
   {
    "nome": "Minério Dalian",
    "sub": "fech. hoje",
-   "ref": "22/12 vs 21/12",
-   "var": 0.006509357200976451,
+   "ref": "23/12 vs 22/12",
+   "var": 0.004850444624090455,
    "voto": 1,
    "ok": true
   },
   {
    "nome": "Hang Seng",
    "sub": "fech. hoje",
-   "ref": "22/12 vs 21/12",
-   "var": 0.0007147894958123846,
+   "ref": "23/12 vs 21/12",
+   "var": 0.017046718395270277,
    "voto": 1,
    "ok": true
   }
  ],
  "avisos": [],
  "calculado": "08:15",
- "calculadoEm": "2026-12-22T08:15:26-03:00"
+ "calculadoEm": "2026-12-23T08:15:29-03:00"
 }
