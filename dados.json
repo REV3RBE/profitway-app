@@ -1,6 +1,6 @@
 {
  "data": "2026-12-25",
- "total": 4,
+ "total": 3,
  "sinais": [
   {
    "nome": "S&P futuro (ES)",
@@ -45,10 +45,10 @@
   {
    "nome": "Minério Dalian",
    "sub": "fech. hoje",
-   "ref": "25/12 vs 24/12",
-   "var": 0.01050080775444262,
-   "voto": 1,
-   "ok": true
+   "ref": "—",
+   "var": null,
+   "voto": 0,
+   "ok": false
   },
   {
    "nome": "Hang Seng",
@@ -60,8 +60,9 @@
   }
  ],
  "avisos": [
+  "Minério Dalian: não foi possível baixar (ReadTimeout).",
   "Hang Seng: sem dado de hoje. Só vale 0 se a bolsa estiver em feriado."
  ],
- "calculado": "13:05",
- "calculadoEm": "2026-12-25T13:05:42-03:00"
+ "calculado": "16:39",
+ "calculadoEm": "2026-12-25T16:39:06-03:00"
 }
