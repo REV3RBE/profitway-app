@@ -1,65 +1,67 @@
 {
- "data": "2026-12-24",
- "total": 5,
+ "data": "2026-12-25",
+ "total": 4,
  "sinais": [
   {
    "nome": "S&P futuro (ES)",
    "sub": "fech. ontem",
-   "ref": "23/12 vs 22/12",
-   "var": 0.007855353152299127,
+   "ref": "24/12 vs 23/12",
+   "var": 0.00708862460525439,
    "voto": 1,
    "ok": true
   },
   {
    "nome": "S&P 500",
    "sub": "fech. ontem",
-   "ref": "23/12 vs 22/12",
-   "var": 0.00824945902917018,
+   "ref": "24/12 vs 23/12",
+   "var": 0.0071140017119928345,
    "voto": 1,
    "ok": true
   },
   {
    "nome": "VIX",
    "sub": "cair = +1",
-   "ref": "23/12 vs 22/12",
-   "var": -0.09625360458651921,
+   "ref": "24/12 vs 23/12",
+   "var": -0.054846976633520006,
    "voto": 1,
    "ok": true
   },
   {
    "nome": "EWZ",
    "sub": "Brasil em NY",
-   "ref": "23/12 vs 22/12",
-   "var": 0.009686005444416335,
+   "ref": "24/12 vs 23/12",
+   "var": 0.0029771800843776397,
    "voto": 1,
    "ok": true
   },
   {
    "nome": "VALE ADR",
    "sub": "Vale em NY",
-   "ref": "23/12 vs 22/12",
-   "var": 0.004127963218285791,
-   "voto": 1,
+   "ref": "24/12 vs 23/12",
+   "var": -0.0020554475878997724,
+   "voto": -1,
    "ok": true
   },
   {
    "nome": "Minério Dalian",
    "sub": "fech. hoje",
-   "ref": "24/12 vs 23/12",
-   "var": -0.004022526146419958,
-   "voto": -1,
+   "ref": "25/12 vs 24/12",
+   "var": 0.01050080775444262,
+   "voto": 1,
    "ok": true
   },
   {
    "nome": "Hang Seng",
-   "sub": "fech. hoje",
-   "ref": "24/12 vs 23/12",
-   "var": 0.004599551498992938,
-   "voto": 1,
-   "ok": true
+   "sub": "sem dado de hoje",
+   "ref": "—",
+   "var": null,
+   "voto": 0,
+   "ok": false
   }
  ],
- "avisos": [],
- "calculado": "12:49",
- "calculadoEm": "2026-12-24T12:49:00-03:00"
+ "avisos": [
+  "Hang Seng: sem dado de hoje. Só vale 0 se a bolsa estiver em feriado."
+ ],
+ "calculado": "12:53",
+ "calculadoEm": "2026-12-25T12:53:11-03:00"
 }
